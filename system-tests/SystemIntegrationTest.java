@@ -10,8 +10,11 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-// Запускаем приложение Provider на случайном порту для теста
-@SpringBootTest(classes = ProviderApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    classes = ProviderApplication.class, 
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = {"spring.cloud.zookeeper.enabled=false"}
+)
 public class SystemIntegrationTest {
 
     @LocalServerPort
@@ -28,9 +31,9 @@ public class SystemIntegrationTest {
             .when()
                 .get("/api/rate")
             .then()
-                .statusCode(200) // Ожидаем код 200 OK
-                .body("currency", equalTo("USDRUB")) // Валюта должна быть USDRUB
-                .body("rate", notNullValue()) // Курс не должен быть null
-                .body("rate", greaterThan(0.0f)); // Курс должен быть положительным
+                .statusCode(200)
+                .body("currency", equalTo("USDRUB"))
+                .body("rate", notNullValue())
+                .body("rate", greaterThan(0.0f));
     }
 }
