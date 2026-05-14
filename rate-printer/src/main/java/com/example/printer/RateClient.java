@@ -8,10 +8,14 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class RateClient {
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
     @Value("${service.provider.url}")
     private String providerUrl;
+
+    public RateClient(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
 
     @Scheduled(fixedRate = 5000)
     public void printRate() {
@@ -21,7 +25,7 @@ public class RateClient {
                 System.out.printf("Текущий курс %s: %.2f%n", response.currency(), response.rate());
             }
         } catch (Exception e) {
-            System.err.println("Ошибка: " + e.getMessage());
+            System.err.println("Ошибка подключения к сервису провайдера: " + e.getMessage());
         }
     }
 

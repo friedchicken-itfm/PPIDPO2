@@ -15,6 +15,5 @@ public class CurrencyController {
         return new CurrencyResponse("USDRUB", BASE_RATE + randomFluctuation);
     }
 
-    // Java 17 Record (краткая запись DTO)
     public record CurrencyResponse(String currency, double rate) {}
 }
