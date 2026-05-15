@@ -47,7 +47,6 @@ public class FilterAndMetricsConfig {
                 // Берем стандартные теги (status, uri, method и т.д.)
                 KeyValues keyValues = super.getLowCardinalityKeyValues(context);
                 
-                // Добавляем наш кастомный тег из заголовка
                 HttpServletRequest request = context.getCarrier();
                 String clientId = request.getHeader("X-Client-Id");
                 
