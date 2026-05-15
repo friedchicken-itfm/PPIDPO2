@@ -39,7 +39,7 @@ public class AppConfig {
         // Добавляем интерцептор для логирования и вставки заголовка X-Client-Id
         restTemplate.setInterceptors(Collections.singletonList(new ClientHttpRequestInterceptor() {
             @Override
-            // ИСПРАВЛЕНО ЗДЕСЬ: метод называется intercept, а не execute
+            
             public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution) throws IOException {
                 log.info(">>> Отправка запроса: {} {}", request.getMethod(), request.getURI());
                 
